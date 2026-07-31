@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tay Camargo | Canções Que Tocam a Alma</title>
+  <meta
+    name="description"
+    content="Músicas personalizadas para eternizar histórias, homenagens e ocasiões especiais com emoção, verdade e sensibilidade."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf4ec;
+      --bg-soft: #fffaf4;
+      --surface: rgba(255, 250, 244, 0.72);
+      --surface-strong: rgba(255, 248, 240, 0.92);
+      --text: #4c271b;
+      --text-soft: #7a5846;
+      --accent: #b96d3e;
+      --accent-deep: #84482a;
+      --accent-light: #e6b07f;
+      --line: rgba(144, 87, 54, 0.16);
+      --shadow: 0 24px 60px rgba(110, 65, 39, 0.14);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --container: min(1160px, calc(100vw - 40px));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(255, 224, 192, 0.72), transparent 34%),
+        linear-gradient(180deg, #fffaf5 0%, #fbf2e9 38%, #f7ede2 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(0);
+    }
+
+    body::before {
+      top: 80px;
+      left: -120px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 219, 181, 0.6), transparent 70%);
+    }
+
+    body::after {
+      right: -80px;
+      bottom: 120px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(214, 150, 102, 0.18), transparent 72%);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 248, 241, 0.78);
+      border-bottom: 1px solid rgba(144, 87, 54, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 94px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 180px;
+      flex: 0 0 auto;
+    }
+
+    .brand img {
+      width: 172px;
+      height: auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex: 1;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .nav a {
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .nav a {
+      position: relative;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      color: #fffaf5;
+      background: linear-gradient(135deg, #9f5933 0%, #c9804f 100%);
+      box-shadow: 0 16px 35px rgba(154, 92, 52, 0.24);
+    }
+
+    .button.secondary {
+      color: var(--accent-deep);
+      background: rgba(255, 248, 242, 0.8);
+      border-color: rgba(154, 92, 52, 0.18);
+    }
+
+    .hero {
+      padding: 42px 0 30px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      padding: 36px 8px 36px 0;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      line-height: 0.95;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 6vw, 6.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+
+    .script {
+      display: block;
+      margin-top: 10px;
+      font-family: "Parisienne", cursive;
+      color: var(--accent);
+      font-size: clamp(3.1rem, 5.6vw, 5.7rem);
+      font-weight: 400;
+      line-height: 0.95;
+    }
+
+    .hero-copy p {
+      max-width: 560px;
+      margin: 22px 0 0;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--text-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      display: flex;
+      gap: 16px;
+      margin-top: 34px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 248, 242, 0.86);
+      border: 1px solid rgba(144, 87, 54, 0.12);
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      box-shadow: 0 12px 24px rgba(131, 82, 56, 0.08);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 730px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      background: transparent;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 8% 0 0 6%;
+      background:
+        url("./logo.png") center/62% no-repeat;
+      opacity: 0.12;
+      filter: sepia(1) saturate(0.7) brightness(1.06);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      bottom: 26px;
+      width: 82%;
+      height: 84%;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 48% 38%, rgba(255, 238, 223, 0.72), rgba(255, 238, 223, 0.24) 48%, transparent 74%);
+      filter: blur(18px);
+      opacity: 0.96;
+    }
+
+    .hero-card img {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 690px);
+      height: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      opacity: 0.7;
+      transform: translateX(28px);
+      filter: drop-shadow(0 22px 34px rgba(123, 71, 42, 0.08));
+    }
+
+
+    section {
+      padding: 38px 0;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 252, 248, 0.92), rgba(255, 248, 240, 0.84));
+      border: 1px solid rgba(151, 95, 59, 0.08);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .about {
+      padding-top: 18px;
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 46px;
+      align-items: center;
+      padding: 38px;
+    }
+
+    .photo-card {
+      position: relative;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 234, 223, 0.8));
+      border-radius: 12px;
+      transform: rotate(-4deg);
+      box-shadow: 0 20px 34px rgba(119, 75, 47, 0.14);
+    }
+
+    .photo-card img {
+      border-radius: 6px;
+      aspect-ratio: 0.95;
+      object-fit: cover;
+    }
+
+    .about-copy h2,
+    .section-head h2 {
+      font-size: clamp(2.7rem, 4.8vw, 4.3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .about-copy p,
+    .section-head p {
+      margin: 18px 0 0;
+      max-width: 640px;
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--text-soft);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      padding: 20px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 250, 245, 0.9);
+      border: 1px solid rgba(159, 98, 62, 0.12);
+      text-align: center;
+    }
+
+    .feature .icon {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: rgba(214, 158, 119, 0.18);
+      color: var(--accent);
+      font-size: 1.45rem;
+    }
+
+    .feature h3 {
+      font-size: 1.32rem;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-head .eyebrow,
+    .section-head h2,
+    .section-head p {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .occasion {
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255, 252, 248, 0.88);
+      border: 1px solid rgba(159, 98, 62, 0.12);
+      box-shadow: 0 18px 30px rgba(145, 91, 58, 0.08);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .occasion:hover,
+    .occasion:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 34px rgba(145, 91, 58, 0.12);
+      border-color: rgba(185, 109, 62, 0.32);
+      outline: none;
+    }
+
+    .occasion.is-selected {
+      border-color: rgba(185, 109, 62, 0.56);
+      box-shadow: 0 24px 40px rgba(145, 91, 58, 0.16);
+    }
+
+    .occasion-media {
+      height: 168px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(250, 219, 191, 0.84), rgba(208, 144, 99, 0.32)),
+        url("./card-aniversarios.png") center/cover;
+      position: relative;
+    }
+
+    .occasion-birthday .occasion-media {
+      background:
+        linear-gradient(135deg, rgba(250, 219, 191, 0.36), rgba(208, 144, 99, 0.22)),
+        url("./card-aniversarios.png") center/cover;
+    }
+
+    .occasion-wedding .occasion-media {
+      background:
+        linear-gradient(135deg, rgba(250, 219, 191, 0.32), rgba(208, 144, 99, 0.18)),
+        url("./card-casamentos.png") center/cover;
+    }
+
+    .occasion-homage .occasion-media {
+      background:
+        linear-gradient(135deg, rgba(250, 219, 191, 0.32), rgba(208, 144, 99, 0.18)),
+        url("./card-homenagens.png") center/cover;
+    }
+
+    .occasion-reveal .occasion-media {
+      background:
+        linear-gradient(135deg, rgba(250, 219, 191, 0.32), rgba(208, 144, 99, 0.18)),
+        url("./card-cha-revelacao.png") center/cover;
+    }
+
+    .occasion-other .occasion-media {
+      background:
+        linear-gradient(135deg, rgba(250, 219, 191, 0.24), rgba(208, 144, 99, 0.18)),
+        url("./card-outras-ocasioes.png") center/cover;
+    }
+
+    .occasion-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 248, 242, 0.1), rgba(99, 53, 28, 0.18));
+    }
+
+    .occasion h3 {
+      margin: 18px 0 8px;
+      font-size: 1.64rem;
+    }
+
+    .occasion p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    .occasion-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .occasion-choice::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid rgba(185, 109, 62, 0.44);
+      background: transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .occasion.is-selected .occasion-choice::before {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .questionnaire {
+      padding-top: 8px;
+    }
+
+    .questionnaire[hidden] {
+      display: none;
+    }
+
+    .questionnaire-wrap {
+      padding: 40px 38px;
+    }
+
+    .questionnaire-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .questionnaire-subtitle {
+      margin: 12px auto 0;
+      max-width: 720px;
+      color: var(--text-soft);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .questionnaire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .field,
+    .field-full {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label,
+    .field-full label {
+      color: var(--accent-deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .field-full input,
+    .field-full select,
+    .field-full textarea {
+      width: 100%;
+      border: 1px solid rgba(159, 98, 62, 0.16);
+      border-radius: 18px;
+      background: rgba(255, 252, 248, 0.94);
+      color: var(--text);
+      font: inherit;
+      padding: 16px 18px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field textarea,
+    .field-full textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .field-full input:focus,
+    .field-full select:focus,
+    .field-full textarea:focus {
+      outline: none;
+      border-color: rgba(185, 109, 62, 0.42);
+      box-shadow: 0 0 0 4px rgba(185, 109, 62, 0.08);
+    }
+
+    .questionnaire-note {
+      margin-top: 18px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .questionnaire-form {
+      display: none;
+    }
+
+    .questionnaire-form.is-active {
+      display: block;
+    }
+
+    .questionnaire-form-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice-option {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 14px 16px;
+      border: 1px solid rgba(159, 98, 62, 0.16);
+      border-radius: 18px;
+      background: rgba(255, 252, 248, 0.94);
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .choice-option input {
+      accent-color: var(--accent);
+      margin: 0;
+      justify-self: center;
+    }
+
+    .choice-option span {
+      display: block;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .questionnaire-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .step {
+      position: relative;
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.94), rgba(250, 240, 230, 0.88));
+      border: 1px solid rgba(159, 98, 62, 0.12);
+      box-shadow: 0 18px 32px rgba(144, 92, 60, 0.08);
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c47f4d, #9e5b35);
+      color: #fff7f0;
+      font-weight: 700;
+    }
+
+    .step h3 {
+      margin: 18px 0 10px;
+      font-size: 2rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.8;
+    }
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .quote {
+      padding: 28px;
+      border-radius: 26px;
+      background: rgba(255, 252, 248, 0.86);
+      border: 1px solid rgba(151, 95, 59, 0.12);
+      box-shadow: 0 18px 32px rgba(145, 91, 58, 0.08);
+    }
+
+    .quote p {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .quote footer {
+      margin-top: 18px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .audio-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 251, 247, 0.95), rgba(248, 236, 224, 0.88));
+      border: 1px solid rgba(151, 95, 59, 0.1);
+      box-shadow: 0 18px 30px rgba(145, 91, 58, 0.08);
+    }
+
+    .audio-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .play {
+      width: 62px;
+      height: 62px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8d4b29, #c9804f);
+      color: #fff7f0;
+      font-size: 1.2rem;
+      box-shadow: 0 14px 24px rgba(134, 73, 38, 0.2);
+    }
+
+    .audio-card strong {
+      display: block;
+      font-size: 1.08rem;
+    }
+
+    .audio-card span {
+      display: block;
+      margin-top: 5px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 8px;
+      accent-color: var(--accent-deep);
+    }
+
+    .wave {
+      position: relative;
+      height: 48px;
+      border-radius: 999px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(223, 171, 134, 0.2), transparent 60%),
+        linear-gradient(180deg, rgba(255, 248, 241, 0.8), rgba(255, 255, 255, 0.54));
+      border: 1px solid rgba(151, 95, 59, 0.08);
+    }
+
+    .wave::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(185, 109, 62, 0.2) 0 4px,
+          transparent 4px 10px,
+          rgba(185, 109, 62, 0.36) 10px 14px,
+          transparent 14px 18px
+        );
+      mask: linear-gradient(180deg, transparent 0, #000 30%, #000 70%, transparent 100%);
+      opacity: 0.86;
+    }
+
+    .wave::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 38%;
+      background: linear-gradient(90deg, rgba(160, 85, 48, 0.26), rgba(228, 181, 142, 0.08));
+      border-right: 1px solid rgba(143, 84, 51, 0.16);
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      min-height: 290px;
+      display: grid;
+      align-items: stretch;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .cta-image {
+      min-height: 290px;
+      background:
+        linear-gradient(90deg, rgba(73, 33, 15, 0.24), rgba(73, 33, 15, 0.1)),
+        url("./tay-card.png") center 16%/cover;
+    }
+
+    .cta-copy {
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #8d4d2c 0%, #aa6540 42%, #cf8b5c 100%);
+      color: #fff9f4;
+    }
+
+    .cta-copy h2 {
+      font-size: clamp(2.7rem, 4vw, 4.1rem);
+      line-height: 0.98;
+    }
+
+    .cta-copy p {
+      margin: 18px 0 26px;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: rgba(255, 246, 239, 0.82);
+    }
+
+    .cta-copy .button {
+      align-self: flex-start;
+      background: rgba(255, 248, 241, 0.14);
+      border-color: rgba(255, 248, 241, 0.32);
+      color: #fffefb;
+    }
+
+    .footer {
+      padding: 26px 0 44px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 14px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .footer-brand img {
+      width: 150px;
+      opacity: 0.96;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .socials a {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 248, 242, 0.86);
+      border: 1px solid rgba(151, 95, 59, 0.12);
+    }
+
+    .floating-doodle {
+      position: absolute;
+      color: rgba(191, 130, 90, 0.22);
+      font-family: "Parisienne", cursive;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    @media (max-width: 1080px) {
+      .topbar-inner {
+        min-height: 82px;
+      }
+
+      .brand img {
+        width: 150px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-wrap,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .features,
+      .cards,
+      .choice-grid,
+      .questionnaire-grid,
+      .steps,
+      .quotes,
+      .audio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        min-height: 74px;
+      }
+
+      .brand img {
+        width: 132px;
+      }
+
+      .button {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 18px;
+        font-size: 0.88rem;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .hero-grid {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 88svh;
+        border-radius: 30px;
+        overflow: hidden;
+      }
+
+      .hero-grid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(255, 248, 241, 0.12) 0%, rgba(255, 246, 238, 0.38) 24%, rgba(255, 246, 238, 0.78) 52%, rgba(255, 248, 241, 0.96) 74%, rgba(255, 248, 241, 1) 100%),
+          radial-gradient(circle at top, rgba(255, 228, 201, 0.42), transparent 44%),
+          url("./FOTO%20TAY.png") center top / cover no-repeat;
+      }
+
+      .hero-copy {
+        width: 100%;
+        padding: 34px 26px 28px;
+        padding-right: 26px;
+        margin-top: auto;
+        background: linear-gradient(180deg, rgba(255, 248, 241, 0) 0%, rgba(255, 248, 241, 0.72) 18%, rgba(255, 248, 241, 0.96) 46%, rgba(255, 248, 241, 1) 100%);
+        border-radius: 0 0 30px 30px;
+      }
+
+      .hero-note {
+        flex-direction: column;
+      }
+
+      .hero-copy p {
+        max-width: none;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 12vw, 4.1rem);
+      }
+
+      .script {
+        font-size: clamp(2.5rem, 10.8vw, 3.8rem);
+      }
+
+      .hero-actions {
+        gap: 12px;
+      }
+
+      .about-wrap,
+      .panel,
+      .cta-copy {
+        padding: 24px;
+      }
+
+      .section-head {
+        margin-bottom: 20px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(2.1rem, 8.4vw, 3rem);
+      }
+
+      .section-head p {
+        margin-top: 12px;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .about-wrap {
+        gap: 22px;
+      }
+
+      .features,
+      .choice-grid,
+      .questionnaire-grid,
+      .steps,
+      .quotes,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .cards {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin: 0 -20px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .cards::-webkit-scrollbar {
+        display: none;
+      }
+
+      .occasion {
+        flex: 0 0 85%;
+        scroll-snap-align: center;
+        padding: 16px;
+        border-radius: 20px;
+      }
+
+      .occasion-media {
+        height: 140px;
+        border-radius: 14px;
+      }
+
+      .occasion h3 {
+        margin: 12px 0 6px;
+        font-size: 1.06rem;
+        line-height: 1.05;
+      }
+
+      .occasion p {
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .occasion-choice {
+        margin-top: 10px;
+        font-size: 0.64rem;
+        letter-spacing: 0.04em;
+      }
+
+      .occasion-other {
+        grid-column: 1 / -1;
+      }
+
+      #ocasioes .container,
+      #previas .container {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .photo-card {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .hero-card {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        justify-content: center;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .hero-card img {
+        display: none;
+      }
+
+      .about-copy h2 {
+        font-size: clamp(2.2rem, 9vw, 3rem);
+      }
+
+      .about-copy p {
+        margin-top: 14px;
+        font-size: 0.94rem;
+        line-height: 1.62;
+      }
+
+      .features {
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .feature {
+        padding: 16px 14px;
+      }
+
+      .feature h3 {
+        font-size: 1.14rem;
+        margin-bottom: 8px;
+      }
+
+      .feature p {
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      .questionnaire-wrap {
+        padding: 24px;
+      }
+
+      .questionnaire-form-title {
+        font-size: clamp(2rem, 8.4vw, 2.8rem);
+      }
+
+      .choice-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .choice-option {
+        min-height: 48px;
+        padding: 10px 14px;
+        font-size: 0.86rem;
+        border-radius: 14px;
+        grid-template-columns: 20px 1fr;
+        gap: 10px;
+      }
+
+      .audio-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .audio-card {
+        padding: 12px 10px;
+        border-radius: 18px;
+      }
+
+      .audio-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .play {
+        width: 44px;
+        height: 44px;
+        font-size: 0.9rem;
+      }
+
+      .audio-card strong {
+        font-size: 0.82rem;
+        line-height: 1.2;
+      }
+
+      .audio-card span {
+        margin-top: 4px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+      }
+
+      .wave {
+        height: 26px;
+      }
+
+      .cta-image {
+        min-height: 220px;
+      }
+
+      .footer-inner {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .footer-brand {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .footer-brand img {
+        width: 210px;
+      }
+
+      .socials {
+        justify-content: center;
+      }
+
+      .footer-inner > div:last-child {
+        max-width: 260px;
+        margin: 0 auto;
+        text-align: center;
+      }
+    }
+  
+    /* --- PRICING SECTION --- */
+    .pricing-section {
+      padding: 60px 0;
+      background: linear-gradient(180deg, rgba(255, 248, 240, 0.4), rgba(255, 242, 230, 0.8));
+    }
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .pricing-header h2 {
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      margin-bottom: 16px;
+    }
+    .pricing-header p {
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+    .pricing-features-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      max-width: 700px;
+    }
+    .pricing-features-list li {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      color: var(--accent-deep);
+      border: 1px solid rgba(185, 109, 62, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+      align-items: start;
+    }
+    .pricing-card {
+      background: #fff;
+      border-radius: 30px;
+      padding: 36px 28px;
+      border: 1px solid rgba(151, 95, 59, 0.12);
+      box-shadow: 0 16px 40px rgba(145, 91, 58, 0.06);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(145, 91, 58, 0.12);
+    }
+    .pricing-card.featured {
+      background: linear-gradient(180deg, #fffaf5, #fff5eb);
+      border: 2px solid var(--accent-light);
+      box-shadow: 0 20px 48px rgba(185, 109, 62, 0.15);
+      transform: scale(1.02);
+    }
+    .pricing-card.featured:hover {
+      transform: scale(1.02) translateY(-6px);
+    }
+    .featured-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 99px;
+      box-shadow: 0 4px 12px rgba(185, 109, 62, 0.3);
+      white-space: nowrap;
+    }
+    .plan-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .plan-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 8px;
+    }
+    .plan-price {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .plan-desc {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .plan-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px;
+      flex: 1;
+    }
+    .plan-list li {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .plan-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .plan-ideal {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(185, 109, 62, 0.2);
+    }
+    .plan-action {
+      margin-top: auto;
+      text-align: center;
+    }
+    .express-banner {
+      background: linear-gradient(135deg, #fff1e6 0%, #ffe4cc 100%);
+      border-radius: 24px;
+      padding: 30px 40px;
+      margin-top: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      border: 1px solid rgba(185, 109, 62, 0.2);
+      box-shadow: 0 12px 30px rgba(185, 109, 62, 0.08);
+    }
+    .express-content h3 {
+      font-size: 1.6rem;
+      color: var(--accent-deep);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .express-content p {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .express-price {
+      text-align: right;
+      min-width: 180px;
+    }
+    .express-price strong {
+      display: block;
+      font-size: 1.8rem;
+      font-family: "Cormorant Garamond", serif;
+      color: var(--accent-deep);
+      line-height: 1.1;
+    }
+    .express-price span {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .pricing-footer {
+      text-align: center;
+      margin-top: 60px;
+    }
+    .pricing-footer h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .pricing-footer p {
+      font-size: 1.1rem;
+      color: var(--text-soft);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1080px) {
+      .pricing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .express-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+      }
+      .express-price {
+        text-align: center;
+      }
+    }
+    @media (max-width: 720px) {
+      .pricing-section {
+        padding: 40px 0;
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+      .pricing-card.featured:hover {
+        transform: translateY(-4px);
+      }
+      .pricing-header h2 {
+        font-size: clamp(2.2rem, 8vw, 2.8rem);
+      }
+      .express-content h3 {
+        justify-content: center;
+      }
+    }
+
+  
+    .pricing-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(185, 109, 62, 0.2);
+    }
+    .express-banner.is-active {
+      background: linear-gradient(135deg, #ffe4cc 0%, #ffcda3 100%);
+      border-color: var(--accent);
+    }
+    .js-express-toggle.is-active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* --- CALCULATOR SECTION --- */
+    .calculator-panel {
+      background: #fff;
+      border-radius: 30px;
+      padding: 40px;
+      border: 1px solid rgba(151, 95, 59, 0.12);
+      box-shadow: 0 16px 40px rgba(145, 91, 58, 0.08);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .calculator-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .calculator-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 10px;
+      color: var(--accent-deep);
+    }
+    .calculator-header p {
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .calc-group.full-width {
+      grid-column: 1 / -1;
+    }
+    .calc-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      margin-bottom: 12px;
+    }
+    .calc-group input[type="text"],
+    .calc-group select {
+      width: 100%;
+      border: 1px solid rgba(159, 98, 62, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 1rem;
+      background: rgba(255, 252, 248, 0.5);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .calc-group input[type="text"]:focus,
+    .calc-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(185, 109, 62, 0.15);
+    }
+    .calc-options {
+      display: grid;
+      gap: 12px;
+    }
+    .calc-option {
+      position: relative;
+      cursor: pointer;
+    }
+    .calc-option input {
+      position: absolute;
+      opacity: 0;
+    }
+    .calc-option span {
+      display: block;
+      padding: 16px;
+      border: 1px solid rgba(159, 98, 62, 0.2);
+      border-radius: 14px;
+      background: #fff;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .calc-option span strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .calc-option input:checked + span {
+      border-color: var(--accent);
+      background: rgba(185, 109, 62, 0.05);
+      box-shadow: 0 4px 12px rgba(185, 109, 62, 0.1);
+    }
+    .calc-option input:focus-visible + span {
+      box-shadow: 0 0 0 3px rgba(185, 109, 62, 0.3);
+    }
+    .calculator-footer {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(159, 98, 62, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .calc-total {
+      display: flex;
+      flex-direction: column;
+    }
+    .calc-total span {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .calc-total strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.2rem;
+      color: var(--text);
+      line-height: 1;
+      margin-top: 4px;
+    }
+    
+    @media (max-width: 720px) {
+      .calculator-grid {
+        grid-template-columns: 1fr;
+      }
+      .calculator-panel {
+        padding: 24px;
+      }
+      .calculator-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .calc-total strong {
+        font-size: 2.8rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#inicio" aria-label="Tay Camargo">
+          <img src="./logo.png" alt="Logo Tay Camargo">
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="#sobre">Sobre a Tay</a>
+          <a href="#ocasioes">Ocasiões</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#previas">Prévias</a>
+          <a href="#orcamento-personalizado">Orçamento</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a class="button primary" href="#orcamento-personalizado">Quero minha música</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Sua história. Minha canção.</p>
+            <h1>
+              Transforme sua
+              <span class="script">história em uma canção inesquecível.</span>
+            </h1>
+            <p>
+              Músicas personalizadas para aniversários, casamentos, homenagens, mães, bebês e
+              momentos que merecem ser eternizados com verdade, delicadeza e emoção.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#orcamento-personalizado">Quero minha música</a>
+              <a class="button secondary" href="#previas">Ouvir prévias</a>
+            </div>
+            <div class="hero-note">
+              <div class="pill">Canções criadas com amor, escuta e intenção.</div>
+              <div class="pill">Entrega sensível para tocar o coração de quem você ama.</div>
+            </div>
+          </div>
+          <div class="hero-card" aria-hidden="true">
+            <img src="./FOTO%20TAY.png" alt="Tay Camargo em retrato principal">
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="sobre">
+        <div class="container panel about-wrap">
+          <div class="photo-card">
+              <img src="./tay-card.png" alt="Tay Camargo em um momento acolhedor">
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">Sobre a Tay</p>
+            <h2>Quem é a Tay? ♡</h2>
+            <p>
+              Tay é sentimento em forma de pessoa. É daquelas pessoas que sentem tudo intensamente:
+              o amor, a saudade, a alegria, os medos, os sonhos e até os pequenos detalhes da vida
+              que muita gente deixa passar.
+            </p>
+            <p>
+              Tem um coração acolhedor, um olhar sensível e uma maneira muito única de enxergar o
+              mundo. É criativa, emotiva, carinhosa e profundamente conectada às pessoas que ama.
+              Valoriza momentos simples, memórias afetivas, conversas sinceras, risadas bobas e
+              tudo aquilo que faz a vida ter significado de verdade.
+            </p>
+            <p>
+              Mesmo sendo forte, existe nela uma delicadeza muito bonita. Tay carrega intensidade
+              e doçura ao mesmo tempo. É o tipo de pessoa que tenta cuidar dos outros mesmo quando
+              também precisa de colo.
+            </p>
+            <p>
+              Ama transformar sentimentos em arte, criar conexões verdadeiras e fazer as pessoas se
+              sentirem especiais. Tem alma artística, coração nostálgico e uma sensibilidade que
+              aparece em tudo o que faz.
+            </p>
+            <p>
+              É mãe, sonhadora, apaixonada pela vida e pelas emoções que ela proporciona. Está
+              sempre buscando evoluir, se conhecer melhor e se tornar uma versão mais leve, forte e
+              verdadeira de si mesma.
+            </p>
+            <p>
+              Tay é feita de emoção, verdade e amor.
+            </p>
+            <div class="features">
+              <article class="feature">
+                <div class="icon">♡</div>
+                <h3>Cada música é única</h3>
+                <p>Nenhuma letra é pronta. Tudo nasce da sua história.</p>
+              </article>
+              <article class="feature">
+                <div class="icon">♪</div>
+                <h3>Feita com amor</h3>
+                <p>Composição sensível, melodia delicada e verdade em cada verso.</p>
+              </article>
+              <article class="feature">
+                <div class="icon">✧</div>
+                <h3>Emoção que fica</h3>
+                <p>Uma lembrança viva para ouvir, presentear e guardar.</p>
+              </article>
+              <article class="feature">
+                <div class="icon">❁</div>
+                <h3>Conexão real</h3>
+                <p>Você compartilha sentimentos, e eu transformo em canção.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="previas">
+        <div class="container panel" style="padding: 38px;">
+          <div class="section-head">
+            <p class="eyebrow">Prévias</p>
+            <h2>Ouça um pouco da emoção.</h2>
+            <p>
+              Ouça algumas demonstrações reais e sinta um pouco da emoção que uma canção personalizada pode transmitir.
+            </p>
+          </div>
+          <div class="audio-grid">
+            <article class="audio-card">
+              <div class="audio-top">
+                <button class="play" type="button" aria-label="Demonstração de aniversário">▶</button>
+                <div>
+                  <strong>Aniversário</strong>
+                  <span>Demonstração real</span>
+                </div>
+              </div>
+              <audio class="audio-player" controls preload="none">
+                <source src="./DEMONSTRAÇÕES/Aniversário.wav" type="audio/wav">
+              </audio>
+            </article>
+            <article class="audio-card">
+              <div class="audio-top">
+                <button class="play" type="button" aria-label="Demonstração de nascimento">▶</button>
+                <div>
+                  <strong>Nascimento</strong>
+                  <span>Demonstração real</span>
+                </div>
+              </div>
+              <audio class="audio-player" controls preload="none">
+                <source src="./DEMONSTRAÇÕES/Nascimento.wav" type="audio/wav">
+              </audio>
+            </article>
+            <article class="audio-card">
+              <div class="audio-top">
+                <button class="play" type="button" aria-label="Demonstração de homenagem">▶</button>
+                <div>
+                  <strong>Homenagem</strong>
+                  <span>Demonstração real</span>
+                </div>
+              </div>
+              <audio class="audio-player" controls preload="none">
+                <source src="./DEMONSTRAÇÕES/Homenagem.wav" type="audio/wav">
+              </audio>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="planos" class="pricing-section" hidden>
+        <div class="container">
+          <div class="pricing-header">
+            <p class="eyebrow">Planos e Valores</p>
+            <h2>Música Personalizada com Cantora Profissional</h2>
+            <p>Transformamos a sua história, seus sentimentos e momentos especiais em uma música única, criada especialmente para você.</p>
+            <ul class="pricing-features-list">
+              <li>✨ Letra personalizada</li>
+              <li>🎙️ Gravação profissional</li>
+              <li>🎼 Produção completa</li>
+              <li>🎚️ Mix & Master</li>
+              <li>❤️ História eternizada</li>
+            </ul>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Plano Essencial -->
+            <div class="pricing-card">
+              <div class="plan-icon">🎵</div>
+              <h3 class="plan-title">Plano Essencial</h3>
+              <div class="plan-price">R$ 199,90</div>
+              <p class="plan-desc">Uma música especial, emocionante e personalizada para contar os momentos mais importantes da sua história.</p>
+              <ul class="plan-list">
+                <li>Música de até 1 minuto e 30 segundos</li>
+                <li>Letra criada especialmente a partir da sua história</li>
+                <li>Gravação com cantora profissional</li>
+                <li>Produção musical completa, mixagem e masterização</li>
+                <li>Entrega em MP3</li>
+                <li>Prazo: até 10 dias úteis</li>
+              </ul>
+              <div class="plan-ideal">Ideal para quem deseja uma homenagem curta, emocionante e inesquecível.</div>
+              <div class="plan-action">
+                <a href="#" class="button primary js-plan-select" data-plan="Plano Essencial (R$ 199,90)">Quero este plano</a>
+              </div>
+            </div>
+
+            <!-- Plano Especial -->
+            <div class="pricing-card featured">
+              <div class="featured-badge">Mais Escolhido • Melhor Custo-Benefício</div>
+              <div class="plan-icon">⭐</div>
+              <h3 class="plan-title">Plano Especial</h3>
+              <div class="plan-price">R$ 299,90</div>
+              <p class="plan-desc">Mais tempo para transformar detalhes, lembranças e sentimentos da sua história em uma música ainda mais completa.</p>
+              <ul class="plan-list">
+                <li>Música de até 2 minutos e 30 segundos</li>
+                <li>Letra totalmente personalizada</li>
+                <li>Gravação com cantora profissional</li>
+                <li>Produção musical completa, mixagem e masterização</li>
+                <li>Arquivos finais em MP3 + WAV</li>
+                <li>Prioridade na produção</li>
+                <li>Prazo: até 7 dias úteis</li>
+              </ul>
+              <div class="plan-ideal">Ideal para contar sua história com mais detalhes e emoção.</div>
+              <div class="plan-action">
+                <a href="#" class="button primary js-plan-select" data-plan="Plano Especial (R$ 299,90)">Quero este plano</a>
+              </div>
+            </div>
+
+            <!-- Plano Premium -->
+            <div class="pricing-card">
+              <div class="plan-icon">💎</div>
+              <h3 class="plan-title">Plano Premium</h3>
+              <div class="plan-price">R$ 449,90</div>
+              <p class="plan-desc">Sua história por inteiro. Para histórias que merecem ser contadas sem a preocupação de caber em poucos minutos.</p>
+              <ul class="plan-list">
+                <li>Duração livre, conforme a necessidade da composição</li>
+                <li>Letra totalmente personalizada e mais completa</li>
+                <li>Gravação com cantora profissional</li>
+                <li>Produção musical completa, mixagem e masterização</li>
+                <li>Arquivos finais em MP3 + WAV (alta qualidade)</li>
+                <li>Prioridade máxima na produção</li>
+                <li>Prazo: até 5 dias úteis</li>
+              </ul>
+              <div class="plan-ideal">Conte sua história sem se preocupar com o tamanho. Cada detalhe importante eternizado.</div>
+              <div class="plan-action">
+                <a href="#" class="button primary js-plan-select" data-plan="Plano Premium (R$ 449,90)">Quero este plano</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entrega Expressa -->
+          <div class="express-banner">
+            <div class="express-content">
+              <h3>⚡ Precisa da sua música com urgência?</h3>
+              <p>Deixou para a última hora ou tem uma data especial chegando?<br>Adicione a opção <strong>Entrega Expressa</strong> ao seu pedido. Seu projeto recebe prioridade especial para ficar pronto a tempo.</p>
+              <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.8;">* Serviço sujeito à disponibilidade da agenda de produção e da cantora.</p>
+            </div>
+            <div class="express-price">
+              <span>Adicional de</span>
+              <strong>R$ 100,00</strong>
+              <span style="color: var(--accent); margin-top: 4px; display: block; margin-bottom: 14px;">🚀 Em até 48 horas</span>
+              <button class="button secondary js-express-toggle" style="font-size: 0.8rem; min-height: 40px; padding: 0 16px;">Adicionar Urgência</button>
+            </div>
+          </div>
+
+          <div class="pricing-footer">
+            <h3>🎙️ Uma produção feita por pessoas, para emocionar pessoas.</h3>
+            <p>Sua história ganha letra, melodia e a interpretação de uma cantora de verdade, trazendo sentimento e personalidade para cada música.<br><br><strong>Escolha o plano ideal e transforme sua história em uma música que poderá ser ouvida para sempre. ❤️</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="orcamento-personalizado" class="pricing-section" style="background: linear-gradient(180deg, rgba(255, 242, 230, 0.8), rgba(255, 248, 241, 1)); padding-top: 0;">
+        <div class="container">
+          <div class="calculator-panel">
+            <div class="calculator-header">
+              <h2>Monte sua Música</h2>
+              <p>Personalize cada detalhe e veja o orçamento em tempo real.</p>
+            </div>
+            
+            <form id="calculator-form" class="calculator-grid">
+              <!-- Ocasião -->
+              <div class="calc-group full-width">
+                <label for="calc-ocasiao">1. Qual a ocasião da música?</label>
+                <select id="calc-ocasiao" required>
+                  <option value="" disabled selected>Selecione uma ocasião...</option>
+                  <option value="Aniversário">Aniversário</option>
+                  <option value="Casamento">Casamento</option>
+                  <option value="Homenagem">Homenagem</option>
+                  <option value="Chá de revelação">Chá de revelação</option>
+                  <option value="Outras ocasiões">Outras ocasiões</option>
+                </select>
+              </div>
+
+              <!-- Tamanho -->
+              <div class="calc-group">
+                <label>2. Tamanho da Música</label>
+                <div class="calc-options">
+                  <label class="calc-option">
+                    <input type="radio" name="calc-tamanho" value="Curta (até 1m30s)" data-price="150" checked>
+                    <span>
+                      <strong>Curta (Até 1m30s)</strong>
+                      <small style="display:block; margin-top:6px; font-size:0.82rem; line-height:1.45; color: var(--text-soft); opacity: 0.9;">Ideal para uma homenagem rápida, porém é <b>mais limitada para colocar toda a história</b>, pois nem tudo cabe em apenas 1 minuto e meio.</small>
+                    </span>
+                  </label>
+                  <label class="calc-option">
+                    <input type="radio" name="calc-tamanho" value="Média (até 2m30s)" data-price="250">
+                    <span>
+                      <strong>Média (Até 2m30s)</strong>
+                      <small style="display:block; margin-top:6px; font-size:0.82rem; line-height:1.45; color: var(--text-soft); opacity: 0.9;">Tamanho mais equilibrado. Permite colocar mais detalhes, memórias e momentos marcantes com tranquilidade.</small>
+                    </span>
+                  </label>
+                  <label class="calc-option">
+                    <input type="radio" name="calc-tamanho" value="Completa (Livre)" data-price="350">
+                    <span>
+                      <strong>Completa (Tempo Livre)</strong>
+                      <small style="display:block; margin-top:6px; font-size:0.82rem; line-height:1.45; color: var(--text-soft); opacity: 0.9;">A sua história contada por inteiro, com cada detalhe e sentimento, sem nenhuma limitação de tempo.</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Produção -->
+              <div class="calc-group">
+                <label>3. Estilo de Produção</label>
+                <div class="calc-options">
+                  <label class="calc-option">
+                    <input type="radio" name="calc-producao" value="Acústica" data-price="0" checked>
+                    <span><strong>Acústica</strong>Voz e Violão</span>
+                  </label>
+                  <label class="calc-option">
+                    <input type="radio" name="calc-producao" value="Completa" data-price="150">
+                    <span><strong>Completa</strong>Banda/Arranjo completo</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Prazo -->
+              <div class="calc-group full-width">
+                <label>4. Prazo de Entrega</label>
+                <div class="calc-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                  <label class="calc-option">
+                    <input type="radio" name="calc-prazo" value="Normal" data-price="0" checked>
+                    <span><strong>Normal</strong>Até 10 dias úteis</span>
+                  </label>
+                  <label class="calc-option">
+                    <input type="radio" name="calc-prazo" value="Expressa" data-price="100">
+                    <span><strong>Expressa</strong>Até 48 horas (+R$100)</span>
+                  </label>
+                </div>
+              </div>
+            </form>
+
+            <div class="calculator-footer">
+              <div class="calc-total">
+                <span>Total Calculado:</span>
+                <strong id="calc-price-display">R$ 150,00</strong>
+              </div>
+              <button class="button primary js-calc-submit">Avançar com este Orçamento</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="ocasioes">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Para todas as ocasiões</p>
+            <h2>Momentos que merecem ser cantados.</h2>
+            <p>
+              Escolha a ocasião que gostaria de eternizar em canção.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="occasion occasion-birthday" data-occasion="Aniversário" role="button" tabindex="0" aria-label="Escolher ocasião Aniversário">
+              <div class="occasion-media"></div>
+              <h3>Aniversários</h3>
+              <p>Celebrar a vida com uma música criada sob medida para emocionar na hora certa.</p>
+              <span class="occasion-choice">Escolher essa ocasião</span>
+            </article>
+            <article class="occasion occasion-wedding" data-occasion="Casamento" role="button" tabindex="0" aria-label="Escolher ocasião Casamento">
+              <div class="occasion-media"></div>
+              <h3>Casamentos</h3>
+              <p>Uma trilha original para contar o encontro, o amor e o começo de uma nova fase.</p>
+              <span class="occasion-choice">Escolher essa ocasião</span>
+            </article>
+            <article class="occasion occasion-homage" data-occasion="Homenagem" role="button" tabindex="0" aria-label="Escolher ocasião Homenagem">
+              <div class="occasion-media"></div>
+              <h3>Homenagens</h3>
+              <p>Declarações que viram canção para mães, pais, filhos e pessoas inesquecíveis.</p>
+              <span class="occasion-choice">Escolher essa ocasião</span>
+            </article>
+            <article class="occasion occasion-reveal" data-occasion="Chá de revelação" role="button" tabindex="0" aria-label="Escolher ocasião Chá de revelação">
+              <div class="occasion-media"></div>
+              <h3>Chá de revelação</h3>
+              <p>Uma forma emocionante de anunciar esse momento mágico com afeto, surpresa e memória.</p>
+              <span class="occasion-choice">Escolher essa ocasião</span>
+            </article>
+            <article class="occasion occasion-other" data-occasion="Outras ocasiões" role="button" tabindex="0" aria-label="Escolher outras ocasiões">
+              <div class="occasion-media"></div>
+              <h3>Outras ocasiões</h3>
+              <p>Se sua ocasião não estiver aqui, me conte qual é e como você imagina essa música especial.</p>
+              <span class="occasion-choice">Escolher essa ocasião</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="questionnaire" id="questionario" hidden>
+        <div class="container panel questionnaire-wrap">
+          <div class="questionnaire-header">
+            <p class="eyebrow">Questionário</p>
+            <h2 id="questionario-titulo">Escolha uma ocasião para liberar o questionário.</h2>
+            <p class="questionnaire-subtitle" id="questionario-subtitulo">
+              Assim que você selecionar um card acima, eu abro o formulário certo e levo você direto para ele.
+            </p>
+          </div>
+
+          <form class="questionnaire-form" data-form="Aniversário">
+            <h3 class="questionnaire-form-title">Questionário de Aniversário</h3>
+            <div class="questionnaire-grid">
+              <div class="field"><label for="aniversario-aniversariante">Nome do aniversariante</label><input id="aniversario-aniversariante" type="text"></div>
+              <div class="field"><label for="aniversario-idade">Idade que vai completar</label><input id="aniversario-idade" type="text"></div>
+              <div class="field"><label for="aniversario-pedido">Quem está pedindo a música?</label><input id="aniversario-pedido" type="text"></div>
+              <div class="field"><label for="aniversario-estilo">Estilo musical preferido</label><input id="aniversario-estilo" type="text" placeholder="sertanejo, gospel, funk, forró, pop..."></div>
+              <div class="field-full"><label for="aniversario-como">Como ele(a) é?</label><textarea id="aniversario-como" placeholder="carismático, alegre, engraçado, batalhador..."></textarea></div>
+              <div class="field-full"><label for="aniversario-momento">Algum momento ou detalhe especial que não pode faltar?</label><textarea id="aniversario-momento"></textarea></div>
+              <div class="field-full"><label for="aniversario-pessoas">Pessoas que deseja citar na música</label><textarea id="aniversario-pessoas"></textarea></div>
+              <div class="field-full">
+                <label>Prefere a música</label>
+                <div class="choice-grid">
+                  <label class="choice-option"><input type="radio" name="aniversario-clima" value="Emocionante"><span>💖 Emocionante</span></label>
+                  <label class="choice-option"><input type="radio" name="aniversario-clima" value="Alegre"><span>🥳 Alegre</span></label>
+                  <label class="choice-option"><input type="radio" name="aniversario-clima" value="Os dois"><span>✨ Os dois</span></label>
+                </div>
+              </div>
+              <div class="field-full">
+                <label>Quer parabéns no final?</label>
+                <div class="choice-grid">
+                  <label class="choice-option"><input type="radio" name="aniversario-parabens" value="Sim"><span>Sim</span></label>
+                  <label class="choice-option"><input type="radio" name="aniversario-parabens" value="Não"><span>Não</span></label>
+                </div>
+              </div>
+              <div class="field-full"><label for="aniversario-extra">Outras informações importantes (opcional)</label><textarea id="aniversario-extra"></textarea></div>
+            </div>
+            <div class="questionnaire-actions">
+              <a class="button primary js-whatsapp-submit" href="#" data-whatsapp-number="5511916609867">Enviar questionário no WhatsApp</a>
+            </div>
+          </form>
+
+          <form class="questionnaire-form" data-form="Casamento">
+            <h3 class="questionnaire-form-title">Questionário para Casamento</h3>
+            <div class="questionnaire-grid">
+              <div class="field"><label for="casamento-noivos">Nome dos noivos</label><input id="casamento-noivos" type="text"></div>
+              <div class="field"><label for="casamento-pedido">Quem está pedindo a música?</label><input id="casamento-pedido" type="text"></div>
+              <div class="field-full"><label for="casamento-conheceram">Como vocês se conheceram?</label><textarea id="casamento-conheceram"></textarea></div>
+              <div class="field-full"><label for="casamento-momento">Qual foi o momento mais especial da história de vocês?</label><textarea id="casamento-momento"></textarea></div>
+              <div class="field-full"><label for="casamento-amam">O que mais amam um no outro?</label><textarea id="casamento-amam"></textarea></div>
+              <div class="field-full"><label for="casamento-pessoas">Pessoas que gostariam de citar na música</label><textarea id="casamento-pessoas" placeholder="família, filhos, padrinhos..."></textarea></div>
+              <div class="field"><label for="casamento-estilo">Estilo musical preferido</label><input id="casamento-estilo" type="text" placeholder="sertanejo, romântico, gospel, pagode, acústico..."></div>
+              <div class="field-full">
+                <label>Preferem a música</label>
+                <div class="choice-grid">
+                  <label class="choice-option"><input type="radio" name="casamento-clima" value="Emocionante"><span>💖 Emocionante</span></label>
+                  <label class="choice-option"><input type="radio" name="casamento-clima" value="Romântica"><span>🥰 Romântica</span></label>
+                  <label class="choice-option"><input type="radio" name="casamento-clima" value="Os dois"><span>✨ Os dois</span></label>
+                </div>
+              </div>
+              <div class="field-full"><label for="casamento-frase">Algum detalhe ou frase que não pode faltar?</label><textarea id="casamento-frase"></textarea></div>
+            </div>
+            <div class="questionnaire-actions">
+              <a class="button primary js-whatsapp-submit" href="#" data-whatsapp-number="5511916609867">Enviar questionário no WhatsApp</a>
+            </div>
+          </form>
+
+          <form class="questionnaire-form" data-form="Homenagem">
+            <h3 class="questionnaire-form-title">Questionário de Homenagem</h3>
+            <div class="questionnaire-grid">
+              <div class="field"><label for="homenagem-nome">Nome da pessoa homenageada</label><input id="homenagem-nome" type="text"></div>
+              <div class="field"><label for="homenagem-pedido">Quem está pedindo a música?</label><input id="homenagem-pedido" type="text"></div>
+              <div class="field-full"><label for="homenagem-como">Como essa pessoa é?</label><textarea id="homenagem-como" placeholder="carinhosa, guerreira, alegre, divertida..."></textarea></div>
+              <div class="field-full"><label for="homenagem-lembranca">Qual momento ou lembrança especial viveram juntos?</label><textarea id="homenagem-lembranca"></textarea></div>
+              <div class="field-full"><label for="homenagem-pessoas">Pessoas que gostaria de citar na música</label><textarea id="homenagem-pessoas"></textarea></div>
+              <div class="field"><label for="homenagem-estilo">Estilo musical preferido</label><input id="homenagem-estilo" type="text" placeholder="gospel, sertanejo, romântico, forró, pop..."></div>
+              <div class="field-full">
+                <label>Prefere a música</label>
+                <div class="choice-grid">
+                  <label class="choice-option"><input type="radio" name="homenagem-clima" value="Emocionante"><span>💖 Emocionante</span></label>
+                  <label class="choice-option"><input type="radio" name="homenagem-clima" value="Alegre"><span>✨ Alegre</span></label>
+                  <label class="choice-option"><input type="radio" name="homenagem-clima" value="Os dois"><span>🥰 Os dois</span></label>
+                </div>
+              </div>
+              <div class="field-full"><label for="homenagem-frase">Algum detalhe ou frase que não pode faltar?</label><textarea id="homenagem-frase"></textarea></div>
+            </div>
+            <div class="questionnaire-actions">
+              <a class="button primary js-whatsapp-submit" href="#" data-whatsapp-number="5511916609867">Enviar questionário no WhatsApp</a>
+            </div>
+          </form>
+
+          <form class="questionnaire-form" data-form="Chá de revelação">
+            <h3 class="questionnaire-form-title">Questionário para Chá de Revelação</h3>
+            <div class="questionnaire-grid">
+              <div class="field"><label for="revelacao-pais">Nome da mamãe e do papai</label><input id="revelacao-pais" type="text"></div>
+              <div class="field"><label for="revelacao-primeiro">É o primeiro filho?</label><input id="revelacao-primeiro" type="text" placeholder="Se não, qual o nome dos irmãozinhos?"></div>
+              <div class="field"><label for="revelacao-menina">Nome do bebê se for menina</label><input id="revelacao-menina" type="text"></div>
+              <div class="field"><label for="revelacao-menino">Nome do bebê se for menino</label><input id="revelacao-menino" type="text"></div>
+              <div class="field-full"><label for="revelacao-descoberta">Como foi a descoberta da gravidez?</label><textarea id="revelacao-descoberta"></textarea></div>
+              <div class="field"><label for="revelacao-papai">O papai acha que é menino ou menina?</label><input id="revelacao-papai" type="text"></div>
+              <div class="field"><label for="revelacao-mamae">A mamãe acha que é menino ou menina?</label><input id="revelacao-mamae" type="text"></div>
+              <div class="field-full"><label for="revelacao-pessoas">Pessoas que querem citar na música</label><textarea id="revelacao-pessoas" placeholder="avós, tios, tias, padrinhos..."></textarea></div>
+              <div class="field-full">
+                <label>Preferem a música</label>
+                <div class="choice-grid">
+                  <label class="choice-option"><input type="radio" name="revelacao-clima" value="Emocionante"><span>💖 Emocionante</span></label>
+                  <label class="choice-option"><input type="radio" name="revelacao-clima" value="Alegre"><span>🥰 Alegre</span></label>
+                  <label class="choice-option"><input type="radio" name="revelacao-clima" value="Os dois"><span>✨ Os dois</span></label>
+                </div>
+              </div>
+              <div class="field-full"><label for="revelacao-detalhe">Algum detalhe especial que não pode faltar?</label><textarea id="revelacao-detalhe"></textarea></div>
+            </div>
+            <div class="questionnaire-actions">
+              <a class="button primary js-whatsapp-submit" href="#" data-whatsapp-number="5511916609867">Enviar questionário no WhatsApp</a>
+            </div>
+          </form>
+
+          <form class="questionnaire-form" data-form="Outras ocasiões">
+            <h3 class="questionnaire-form-title">Questionário para Outras Ocasiões</h3>
+            <div class="questionnaire-grid">
+              <div class="field"><label for="outras-nome">Seu nome</label><input id="outras-nome" type="text"></div>
+              <div class="field"><label for="outras-whatsapp">WhatsApp</label><input id="outras-whatsapp" type="tel" placeholder="(00) 00000-0000"></div>
+              <div class="field-full"><label for="outras-ocasiao">Qual é a ocasião?</label><input id="outras-ocasiao" type="text" placeholder="Ex.: pedido de namoro, despedida, conquista, reconciliação..."></div>
+              <div class="field-full"><label for="outras-desejo">Explique um pouco o que você deseja</label><textarea id="outras-desejo" placeholder="Conte como é esse momento, para quem é a música e qual emoção você quer transmitir."></textarea></div>
+              <div class="field-full"><label for="outras-detalhe">Algum detalhe, nome ou frase que não pode faltar?</label><textarea id="outras-detalhe"></textarea></div>
+              <div class="field"><label for="outras-estilo">Estilo musical preferido</label><input id="outras-estilo" type="text" placeholder="sertanejo, acústico, gospel, pop..."></div>
+              <div class="field-full">
+                <label>Clima da música</label>
+                <div class="choice-grid">
+                  <label class="choice-option"><input type="radio" name="outras-clima" value="Emocionante"><span>💖 Emocionante</span></label>
+                  <label class="choice-option"><input type="radio" name="outras-clima" value="Alegre"><span>✨ Alegre</span></label>
+                  <label class="choice-option"><input type="radio" name="outras-clima" value="Os dois"><span>🥰 Os dois</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="questionnaire-actions">
+              <a class="button primary js-whatsapp-submit" href="#" data-whatsapp-number="5511916609867">Enviar questionário no WhatsApp</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="como-funciona">
+        <div class="container panel" style="padding: 38px;">
+          <div class="section-head">
+            <p class="eyebrow">Como funciona</p>
+            <h2>Simples, especial e feito para você.</h2>
+            <p>
+              A estrutura abaixo deixa o processo claro e valoriza a experiência artesanal por trás
+              de cada música personalizada.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step-number">1</div>
+              <h3>Você conta sua história</h3>
+              <p>Compartilha detalhes, memórias, pessoas e sentimentos que precisam estar na canção.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <h3>Tay transforma em música</h3>
+              <p>Composição exclusiva com letra e melodia pensadas para a emoção que você quer viver.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <h3>Você emociona quem ama</h3>
+              <p>Receba sua música pronta para presentear, eternizar um momento e criar novas memórias.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="depoimentos">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Depoimentos</p>
+            <h2>Histórias que me inspiram todos os dias.</h2>
+          </div>
+          <div class="quotes">
+            <article class="quote">
+              <p>
+                "A música que a Tay fez para o chá do nosso bebê foi o momento mais emocionante da
+                festa. Todo mundo chorou."
+              </p>
+              <footer>Camila M. | Chá de Bebê</footer>
+            </article>
+            <article class="quote">
+              <p>
+                "Ela conseguiu transformar lembranças pequenas em versos gigantes. Foi o presente
+                mais lindo que já dei."
+              </p>
+              <footer>Juliana R. | Aniversário</footer>
+            </article>
+            <article class="quote">
+              <p>
+                "Nossa música do casamento ficou simplesmente perfeita. Até hoje ouvimos e revivemos
+                tudo de novo."
+              </p>
+              <footer>Paulo e Mari | Casamento</footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      
+      
+      <section id="contato">
+        <div class="container panel cta-box">
+          <div class="cta-image" aria-hidden="true"></div>
+          <div class="cta-copy">
+            <p class="eyebrow" style="color: rgba(255, 244, 235, 0.76);">Vamos transformar a sua?</p>
+            <h2>Algumas histórias merecem ser eternizadas em música.</h2>
+            <a class="button" href="#orcamento-personalizado">Criar minha música</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="footer-brand" href="#inicio" aria-label="Tay Camargo">
+          <img src="./logo.png" alt="Logo Tay Camargo">
+        </a>
+        <div class="socials" aria-label="Redes sociais">
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="WhatsApp">◌</a>
+          <a href="#" aria-label="Email">✉</a>
+        </div>
+        <div>Canções que tocam a alma e ficam para sempre.</div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const occasionCards = Array.from(document.querySelectorAll(".occasion[data-occasion]"));
+      const questionnaire = document.querySelector("#questionario");
+      const questionnaireTitle = document.querySelector("#questionario-titulo");
+      const questionnaireSubtitle = document.querySelector("#questionario-subtitulo");
+      const forms = Array.from(document.querySelectorAll(".questionnaire-form[data-form]"));
+      const whatsappButtons = Array.from(document.querySelectorAll(".js-whatsapp-submit"));
+
+      if (!occasionCards.length || !questionnaire || !forms.length) return;
+
+      const getFieldLabel = (field) => {
+        const wrapper = field.closest(".field, .field-full");
+        const label = wrapper?.querySelector("label");
+        return label ? label.textContent.trim() : field.name || field.id || "Resposta";
+      };
+
+      const formatFormMessage = (form) => {
+        const formTitle = form.querySelector(".questionnaire-form-title")?.textContent.trim() || "Questionário";
+        const handledRadioNames = new Set();
+        const lines = [`Olá, Tay! Quero enviar meu ${formTitle.toLowerCase()}.`, "", `*${formTitle}*`, ""];
+        const fields = Array.from(form.querySelectorAll("input, textarea, select"));
+
+        fields.forEach((field) => {
+          if (field.type === "radio") {
+            if (handledRadioNames.has(field.name)) return;
+            handledRadioNames.add(field.name);
+            const checked = form.querySelector(`input[name="${field.name}"]:checked`);
+            if (!checked) return;
+            lines.push(`*${getFieldLabel(checked)}*`);
+            lines.push(checked.parentElement?.textContent?.trim() || checked.value.trim());
+            lines.push("");
+            return;
+          }
+
+          const value = field.value.trim();
+          if (!value) return;
+          lines.push(`*${getFieldLabel(field)}*`);
+          lines.push(value);
+          lines.push("");
+        });
+
+        if (window.selectedPlan === "Orçamento Personalizado" && window.calcState) {
+          lines.push("");
+          lines.push("*ORÇAMENTO PERSONALIZADO*");
+          lines.push(`Ocasião: ${window.calcState.ocasiao}`);
+          lines.push(`Tamanho: ${window.calcState.tamanho}`);
+          lines.push(`Estilo: ${window.calcState.producao}`);
+          lines.push(`Prazo: ${window.calcState.prazo}`);
+          lines.push(`*TOTAL:* ${window.calcState.total}`);
+        } else {
+          lines.push("");
+          lines.push("*PLANO ESCOLHIDO*");
+          lines.push(window.selectedPlan || "Nenhum plano selecionado");
+          lines.push("");
+          lines.push("*ENTREGA EXPRESSA*");
+          lines.push(window.isExpress ? "Sim (+ R$ 100,00)" : "Não");
+        }
+
+        return lines.join("\n").trim();
+      };
+
+      const openWhatsAppForForm = (button) => {
+        const form = button.closest(".questionnaire-form");
+        const number = button.dataset.whatsappNumber;
+        if (!form || !number) return;
+        const message = formatFormMessage(form);
+        const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener");
+      };
+
+      const selectOccasion = (card) => {
+        const occasion = card.dataset.occasion || "";
+        const activeForm = forms.find((form) => form.dataset.form === occasion);
+
+        occasionCards.forEach((item) => {
+          item.classList.toggle("is-selected", item === card);
+          item.setAttribute("aria-pressed", item === card ? "true" : "false");
+        });
+
+        forms.forEach((form) => form.classList.toggle("is-active", form === activeForm));
+        questionnaire.hidden = !activeForm;
+
+        if (activeForm && questionnaireTitle) {
+          questionnaireTitle.textContent = `${occasion}: vamos preencher sua música.`;
+        }
+
+        if (activeForm && questionnaireSubtitle) {
+          questionnaireSubtitle.textContent = "Responda com calma. Quanto mais detalhes você trouxer, mais pessoal e emocionante a canção pode ficar.";
+        }
+
+        questionnaire.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (activeForm) {
+          const firstInput = activeForm.querySelector("input, textarea, select");
+          if (firstInput) {
+            window.setTimeout(() => firstInput.focus({ preventScroll: true }), 420);
+          }
+        }
+      };
+
+      occasionCards.forEach((card) => {
+        card.addEventListener("click", () => selectOccasion(card));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectOccasion(card);
+          }
+        });
+      });
+
+      whatsappButtons.forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          openWhatsAppForForm(button);
+        });
+      });
+    
+      window.selectedPlan = "";
+      window.isExpress = false;
+
+      const planButtons = document.querySelectorAll(".js-plan-select");
+      const expressToggle = document.querySelector(".js-express-toggle");
+      const expressBanner = document.querySelector(".express-banner");
+      const ocasioesSection = document.querySelector("#ocasioes");
+
+      planButtons.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.selectedPlan = btn.dataset.plan;
+          
+          document.querySelectorAll(".pricing-card").forEach(card => card.classList.remove("is-selected"));
+          btn.closest(".pricing-card").classList.add("is-selected");
+
+          if (ocasioesSection) {
+            ocasioesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      if (expressToggle) {
+        expressToggle.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.isExpress = !window.isExpress;
+          expressToggle.classList.toggle("is-active", window.isExpress);
+          if (expressBanner) expressBanner.classList.toggle("is-active", window.isExpress);
+          expressToggle.textContent = window.isExpress ? "Urgência Adicionada ✓" : "Adicionar Urgência";
+        });
+      }
+
+      window.calcState = null;
+      const calcForm = document.getElementById("calculator-form");
+      const calcPriceDisplay = document.getElementById("calc-price-display");
+      const calcSubmitBtn = document.querySelector(".js-calc-submit");
+
+      if (calcForm && calcPriceDisplay && calcSubmitBtn) {
+        const updatePrice = () => {
+          let total = 0;
+          const radios = calcForm.querySelectorAll('input[type="radio"]:checked');
+          radios.forEach(radio => {
+            total += parseInt(radio.dataset.price || 0, 10);
+          });
+          calcPriceDisplay.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        };
+        
+        calcForm.addEventListener("change", updatePrice);
+        updatePrice(); 
+
+        calcSubmitBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const ocasiao = document.getElementById("calc-ocasiao").value.trim();
+          
+          if (!ocasiao) {
+            alert("Por favor, informe a ocasião para prosseguir.");
+            document.getElementById("calc-ocasiao").focus();
+            return;
+          }
+          
+          const tamanho = calcForm.querySelector('input[name="calc-tamanho"]:checked').value;
+          const producao = calcForm.querySelector('input[name="calc-producao"]:checked').value;
+          const prazo = calcForm.querySelector('input[name="calc-prazo"]:checked').value;
+          
+          window.calcState = {
+            ocasiao,
+            tamanho,
+            producao,
+            prazo,
+            total: calcPriceDisplay.textContent
+          };
+          
+          window.selectedPlan = "Orçamento Personalizado";
+          window.isExpress = prazo === "Expressa";
+          
+          document.querySelectorAll(".pricing-card").forEach(card => card.classList.remove("is-selected"));
+          
+          const specificCard = document.querySelector(`.occasion[data-occasion="${ocasiao}"]`);
+          if (specificCard) {
+            selectOccasion(specificCard);
+          } else {
+            document.querySelector("#questionario").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
