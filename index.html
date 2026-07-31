@@ -61,8 +61,8 @@
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
-      opacity: 0.08; /* Aumentei um pouco a opacidade para aparecer melhor */
-      z-index: 0; /* z-index 0 para ficar em cima do fundo, mas não bloquear nada */
+      opacity: 0.15; /* Aumentado para 15% para garantir visibilidade */
+      z-index: -1; /* -1 dentro de .shell que tem isolation isolate */
       pointer-events: none;
     }
 
@@ -1724,8 +1724,8 @@
   </style>
 </head>
 <body>
-  <div class="watermark"></div>
   <div class="shell">
+    <div class="watermark"></div>
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="#inicio" aria-label="Tay Camargo">
