@@ -1659,6 +1659,54 @@
       }
     }
 
+    /* --- MOBILE UX IMPROVEMENTS --- */
+    @media (max-width: 720px) {
+      /* Prevents iPhone zoom and guarantees touch target height */
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+      
+      .field input, .field select, .field textarea, 
+      .field-full input, .field-full select, .field-full textarea,
+      .calc-group input[type="text"], .calc-group select {
+        min-height: 54px;
+      }
+
+      /* Buttons and interactive elements touch targets */
+      .button {
+        min-height: 54px !important;
+      }
+
+      .calc-option span, .choice-option {
+        min-height: 54px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      /* Make Play button bigger for thumbs */
+      .play {
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 1.1rem !important;
+      }
+
+      /* Add more breathing room between sections (excluding hero) */
+      section:not(.hero) {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+      }
+      
+      /* Make calculator header a bit more compact but legible */
+      .calculator-header h2 {
+        font-size: clamp(2rem, 8vw, 2.4rem);
+        margin-bottom: 12px;
+      }
+      
+      /* Give breathing room to occasion cards */
+      .occasion {
+        padding: 20px !important;
+      }
+    }
   </style>
 </head>
 <body>
