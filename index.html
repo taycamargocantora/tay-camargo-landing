@@ -1673,8 +1673,290 @@
       }
     }
 
-    /* --- MOBILE UX IMPROVEMENTS --- */
+    /* --- MOBILE ONLY ELEMENTS (HIDDEN ON DESKTOP) --- */
+    .mobile-only-icon,
+    .mobile-pill-icon,
+    .mobile-header-wave,
+    .mobile-hero-media,
+    .mobile-script-underline,
+    .mobile-hero-bottom-wave {
+      display: none;
+    }
+
+    /* --- MOBILE UX IMPROVEMENTS & REDESIGN --- */
     @media (max-width: 720px) {
+      /* Header Mobile Redesign */
+      .topbar {
+        background: #fff7f0;
+        border-bottom: none;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      .topbar-inner {
+        min-height: 62px;
+        padding: 4px 0 0;
+        gap: 8px;
+      }
+
+      .brand {
+        min-width: 0;
+        flex: 0 1 auto;
+        overflow: visible;
+      }
+
+      .brand img {
+        width: clamp(138px, 40vw, 165px);
+        margin: -14px 0 -14px -8px;
+        filter: contrast(1.22) saturate(1.28) brightness(0.84);
+      }
+
+      .topbar-cta {
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        min-height: 40px !important;
+        padding: 0 14px !important;
+        font-size: 0.72rem !important;
+        letter-spacing: 0.03em !important;
+        gap: 6px !important;
+        background: linear-gradient(135deg, #8b0d2c 0%, #58061a 100%) !important;
+        box-shadow: 0 8px 18px rgba(94, 8, 29, 0.24) !important;
+        color: #ffffff !important;
+        flex-shrink: 0;
+      }
+
+      .mobile-only-icon {
+        display: inline-block;
+        flex-shrink: 0;
+      }
+
+      .mobile-header-wave {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -20px;
+        width: 100%;
+        height: 22px;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      /* Hero Mobile Redesign */
+      .hero {
+        padding: 0 !important;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fceee3 0%, #fdf2e8 68%, #fcebdd 100%);
+      }
+
+      .hero-grid {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        min-height: auto;
+        border-radius: 0;
+        display: block;
+        position: relative;
+        overflow: visible;
+      }
+
+      .hero-grid::before {
+        content: none;
+        display: none;
+      }
+
+      .mobile-hero-media {
+        display: block;
+        position: absolute;
+        top: 6px;
+        right: -10%;
+        width: 65%;
+        height: 365px;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .mobile-hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 14%;
+      }
+
+      .mobile-hero-media::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          90deg,
+          #fceee3 0%,
+          rgba(252, 238, 227, 0.94) 18%,
+          rgba(252, 238, 227, 0.38) 42%,
+          transparent 68%
+        );
+      }
+
+      .mobile-hero-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          0deg,
+          #fdf2e8 0%,
+          rgba(253, 242, 232, 0.92) 12%,
+          rgba(253, 242, 232, 0.35) 30%,
+          transparent 54%
+        );
+      }
+
+      .mobile-hero-heart {
+        position: absolute;
+        top: 24px;
+        right: 12%;
+        width: 54px;
+        height: 54px;
+        z-index: 3;
+        opacity: 0.78;
+        transform: rotate(12deg);
+        filter: drop-shadow(0 0 8px rgba(255, 194, 102, 0.85));
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        padding: 36px 18px 20px;
+        margin-top: 0;
+        background: transparent;
+        border-radius: 0;
+      }
+
+      .hero-copy .eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        color: #5b2d1d;
+        margin-bottom: 10px;
+        max-width: 72%;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(1.92rem, 8.2vw, 2.45rem);
+        line-height: 0.96;
+        color: #5a0a1e;
+        font-weight: 700;
+        max-width: 58%;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-copy .script {
+        font-size: clamp(1.9rem, 8vw, 2.4rem);
+        line-height: 1.02;
+        color: #7c3318;
+        margin-top: 4px;
+        font-weight: 400;
+      }
+
+      .mobile-script-underline {
+        display: block;
+        width: 112px;
+        height: 10px;
+        margin: 6px 0 14px 44px;
+      }
+
+      .hero-copy .hero-desc {
+        max-width: 56%;
+        margin: 0;
+        font-size: 0.83rem;
+        line-height: 1.48;
+        color: #2f1812;
+        font-weight: 500;
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      .hero-btn-primary {
+        width: 92% !important;
+        max-width: 340px !important;
+        min-height: 54px !important;
+        background: linear-gradient(180deg, #980f31 0%, #64061d 60%, #4b0314 100%) !important;
+        border: 1px solid #3f0211 !important;
+        box-shadow: 0 10px 24px rgba(92, 7, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+        font-size: 0.9rem !important;
+        letter-spacing: 0.04em !important;
+        color: #ffffff !important;
+        gap: 10px !important;
+      }
+
+      .hero-btn-secondary {
+        width: 82% !important;
+        max-width: 300px !important;
+        min-height: 46px !important;
+        background: linear-gradient(180deg, #ffffff 0%, #fdf3ea 100%) !important;
+        border: 1.5px solid #a87562 !important;
+        color: #590a1e !important;
+        font-size: 0.85rem !important;
+        letter-spacing: 0.04em !important;
+        gap: 8px !important;
+        box-shadow: 0 6px 16px rgba(110, 65, 39, 0.08);
+      }
+
+      .hero-note {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
+        width: 100%;
+      }
+
+      .hero-note .pill {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 10px;
+        border-radius: 16px;
+        background: rgba(255, 251, 247, 0.94);
+        border: 1px solid rgba(180, 128, 96, 0.14);
+        box-shadow: 0 8px 20px rgba(125, 74, 42, 0.08);
+        font-size: 0.72rem;
+        line-height: 1.32;
+        color: #361c15;
+        font-weight: 500;
+        text-align: left;
+      }
+
+      .mobile-pill-icon {
+        display: block;
+        flex-shrink: 0;
+        color: #8c4522;
+        width: 24px;
+        height: 24px;
+      }
+
+      .mobile-hero-bottom-wave {
+        display: block;
+        width: 100%;
+        line-height: 0;
+        margin-top: 4px;
+      }
+
+      .mobile-hero-bottom-wave svg {
+        width: 100%;
+        height: 44px;
+        display: block;
+      }
+
       /* Prevents iPhone zoom and guarantees touch target height */
       input, select, textarea {
         font-size: 16px !important;
@@ -1687,7 +1969,7 @@
       }
 
       /* Buttons and interactive elements touch targets */
-      .button {
+      .button:not(.topbar-cta):not(.hero-btn-secondary) {
         min-height: 54px !important;
       }
 
@@ -1740,35 +2022,110 @@
           <a href="#orcamento-personalizado">Orçamento</a>
           <a href="#contato">Contato</a>
         </nav>
-        <a class="button primary" href="#orcamento-personalizado">Quero minha música</a>
+        <a class="button primary topbar-cta" href="#orcamento-personalizado">
+          <svg class="mobile-only-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+          <span>Quero minha música</span>
+        </a>
       </div>
+      <svg class="mobile-header-wave" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L390,0 L390,6 C345,16 290,18 220,11 C140,3 70,26 0,14 Z" fill="#fff7f0"/>
+        <path d="M0,14 C70,26 140,3 220,11 C290,18 345,16 390,6" fill="none" stroke="url(#goldWaveTop)" stroke-width="3.2"/>
+        <defs>
+          <linearGradient id="goldWaveTop" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#c98e32"/>
+            <stop offset="50%" stop-color="#e8b85b"/>
+            <stop offset="100%" stop-color="#b87b22"/>
+          </linearGradient>
+        </defs>
+      </svg>
     </header>
 
     <main>
       <section class="hero" id="inicio">
         <div class="container hero-grid">
+          <div class="mobile-hero-media" aria-hidden="true">
+            <img src="./FOTO%20TAY.png" alt="">
+            <svg class="mobile-hero-heart" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 54C32 54 10 39.5 10 23.5C10 15.8 16 10 23 10C27.5 10 30.8 12.6 32 16C33.2 12.6 36.5 10 41 10C48 10 54 15.8 54 23.5C54 39.5 32 54 32 54Z" stroke="#ffcf87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
           <div class="hero-copy">
-            <p class="eyebrow">Sua história. Minha canção.</p>
+            <p class="eyebrow">Sua história, minha voz, nossa canção.</p>
             <h1>
               Transforme sua
               <span class="script">história em uma canção inesquecível.</span>
             </h1>
-            <p>
+            <svg class="mobile-script-underline" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+              <path d="M4 11C52 3 122 2 176 5" stroke="url(#goldUnderline)" stroke-width="3.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="goldUnderline" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#c48628"/>
+                  <stop offset="50%" stop-color="#e5b454"/>
+                  <stop offset="100%" stop-color="#b6761f"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <p class="hero-desc">
               Músicas personalizadas para aniversários, casamentos, homenagens, mães, bebês e
-              momentos que merecem ser eternizados com verdade, delicadeza e emoção.
+              momentos especiais.
             </p>
             <div class="hero-actions">
-              <a class="button primary" href="#orcamento-personalizado">Quero minha música</a>
-              <a class="button secondary" href="#previas">Ouvir prévias</a>
+              <a class="button primary hero-btn-primary" href="#orcamento-personalizado">
+                <svg class="mobile-only-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+                <span>Quero minha música</span>
+                <svg class="mobile-only-icon mobile-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
+              <a class="button secondary hero-btn-secondary" href="#previas">
+                <svg class="mobile-only-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5"/>
+                  <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>Ouvir prévias</span>
+              </a>
             </div>
             <div class="hero-note">
-              <div class="pill">Canções criadas com amor, escuta e intenção.</div>
-              <div class="pill">Entrega sensível para tocar o coração de quem você ama.</div>
+              <div class="pill">
+                <svg class="mobile-pill-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+                <span>Canções criadas com amor, escuta e intenção.</span>
+              </div>
+              <div class="pill">
+                <svg class="mobile-pill-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>Entrega sensível para tocar o coração de quem você ama.</span>
+              </div>
             </div>
           </div>
           <div class="hero-card" aria-hidden="true">
             <img src="./FOTO%20TAY.png" alt="Tay Camargo em retrato principal">
           </div>
+        </div>
+        <div class="mobile-hero-bottom-wave" aria-hidden="true">
+          <svg viewBox="0 0 390 48" preserveAspectRatio="none">
+            <path d="M0,18 C95,4 195,38 390,6 L390,48 L0,48 Z" fill="url(#burgundyWaveBottom)"/>
+            <path d="M0,18 C95,4 195,38 390,6" fill="none" stroke="url(#goldWaveBottom)" stroke-width="4.5"/>
+            <defs>
+              <linearGradient id="burgundyWaveBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6e0722"/>
+                <stop offset="50%" stop-color="#4e0417"/>
+                <stop offset="100%" stop-color="#3c0211"/>
+              </linearGradient>
+              <linearGradient id="goldWaveBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c98e32"/>
+                <stop offset="50%" stop-color="#ecc067"/>
+                <stop offset="100%" stop-color="#b87b22"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
       </section>
 
