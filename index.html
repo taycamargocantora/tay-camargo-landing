@@ -1673,6 +1673,71 @@
       }
     }
 
+    /* --- BACK TO HOME BUTTON (SS GRAVAÇÕES) --- */
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 92, 52, 0.24);
+      background: rgba(255, 250, 245, 0.92);
+      color: var(--accent-deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-home-btn:hover {
+      background: #fff;
+      border-color: var(--accent);
+      transform: translateX(-2px);
+    }
+
+    .footer-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 720px) {
+      .brand-group {
+        gap: 6px;
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+
+      .back-home-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-color: rgba(139, 13, 44, 0.25);
+        color: #5a0a1e;
+        flex-shrink: 0;
+      }
+
+      .back-home-btn span {
+        display: none;
+      }
+    }
+
     /* --- CUSTOM SINGLE-BUTTON AUDIO PLAYER --- */
     .audio-card audio.audio-player {
       display: none !important;
@@ -2070,9 +2135,17 @@
     <div class="watermark"></div>
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand" href="#inicio" aria-label="Tay Camargo">
-          <img src="./logo.png" alt="Logo Tay Camargo">
-        </a>
+        <div class="brand-group">
+          <a class="back-home-btn" href="https://ssgravacoes.com.br" aria-label="Voltar para a página inicial SS Gravações" title="Voltar para SS Gravações">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a class="brand" href="#inicio" aria-label="Tay Camargo">
+            <img src="./logo.png" alt="Logo Tay Camargo">
+          </a>
+        </div>
         <nav class="nav" aria-label="Principal">
           <a href="#sobre">Sobre a Tay</a>
           <a href="#ocasioes">Ocasiões</a>
@@ -2787,7 +2860,10 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
           </a>
         </div>
-        <div>Canções que tocam a alma e ficam para sempre.</div>
+        <div>
+          <div>Canções que tocam a alma e ficam para sempre.</div>
+          <a class="footer-home-link" href="https://ssgravacoes.com.br">← Voltar para SS Gravações</a>
+        </div>
       </div>
     </footer>
   </div>
