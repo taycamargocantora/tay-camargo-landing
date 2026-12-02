@@ -1673,6 +1673,65 @@
       }
     }
 
+    /* --- CUSTOM SINGLE-BUTTON AUDIO PLAYER --- */
+    .audio-card audio.audio-player {
+      display: none !important;
+    }
+
+    .audio-card .play {
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .audio-card .play:active {
+      transform: scale(0.95);
+    }
+
+    .audio-card .play.is-playing {
+      background: linear-gradient(135deg, #8b0d2c 0%, #58061a 100%);
+      box-shadow: 0 8px 20px rgba(94, 8, 29, 0.28);
+    }
+
+    .custom-audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 245, 236, 0.9);
+      border: 1px solid rgba(159, 98, 62, 0.14);
+    }
+
+    .audio-progress-track {
+      position: relative;
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(159, 98, 62, 0.18);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .audio-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8b0d2c 0%, #b96d3e 100%);
+      transition: width 0.12s linear;
+    }
+
+    .audio-time {
+      margin: 0 !important;
+      font-size: 0.78rem !important;
+      font-weight: 600;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-width: 72px;
+      text-align: right;
+    }
+
     /* --- MOBILE ONLY ELEMENTS (HIDDEN ON DESKTOP) --- */
     .mobile-only-icon,
     .mobile-pill-icon,
@@ -2205,37 +2264,55 @@
           <div class="audio-grid">
             <article class="audio-card">
               <div class="audio-top">
-                <button class="play" type="button" aria-label="Demonstração de aniversário">▶</button>
-                <div>
+                <button class="play" type="button" aria-label="Tocar demonstração de aniversário">▶</button>
+                <div class="audio-meta">
                   <strong>Aniversário</strong>
                   <span>Demonstração real</span>
                 </div>
               </div>
-              <audio class="audio-player" controls preload="none">
+              <div class="custom-audio-bar">
+                <div class="audio-progress-track" role="slider" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                  <div class="audio-progress-fill"></div>
+                </div>
+                <span class="audio-time">0:00</span>
+              </div>
+              <audio class="audio-player" preload="metadata">
                 <source src="./DEMONSTRAÇÕES/Aniversário.wav" type="audio/wav">
               </audio>
             </article>
             <article class="audio-card">
               <div class="audio-top">
-                <button class="play" type="button" aria-label="Demonstração de nascimento">▶</button>
-                <div>
+                <button class="play" type="button" aria-label="Tocar demonstração de nascimento">▶</button>
+                <div class="audio-meta">
                   <strong>Nascimento</strong>
                   <span>Demonstração real</span>
                 </div>
               </div>
-              <audio class="audio-player" controls preload="none">
+              <div class="custom-audio-bar">
+                <div class="audio-progress-track" role="slider" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                  <div class="audio-progress-fill"></div>
+                </div>
+                <span class="audio-time">0:00</span>
+              </div>
+              <audio class="audio-player" preload="metadata">
                 <source src="./DEMONSTRAÇÕES/Nascimento.wav" type="audio/wav">
               </audio>
             </article>
             <article class="audio-card">
               <div class="audio-top">
-                <button class="play" type="button" aria-label="Demonstração de homenagem">▶</button>
-                <div>
+                <button class="play" type="button" aria-label="Tocar demonstração de homenagem">▶</button>
+                <div class="audio-meta">
                   <strong>Homenagem</strong>
                   <span>Demonstração real</span>
                 </div>
               </div>
-              <audio class="audio-player" controls preload="none">
+              <div class="custom-audio-bar">
+                <div class="audio-progress-track" role="slider" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                  <div class="audio-progress-fill"></div>
+                </div>
+                <span class="audio-time">0:00</span>
+              </div>
+              <audio class="audio-player" preload="metadata">
                 <source src="./DEMONSTRAÇÕES/Homenagem.wav" type="audio/wav">
               </audio>
             </article>
@@ -2917,6 +2994,83 @@
           }
         });
       }
+      // Custom single-button audio players
+      const audioCards = Array.from(document.querySelectorAll(".audio-card"));
+      const formatAudioTime = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+      };
+
+      audioCards.forEach((card) => {
+        const playBtn = card.querySelector(".play");
+        const audio = card.querySelector("audio.audio-player");
+        const track = card.querySelector(".audio-progress-track");
+        const fill = card.querySelector(".audio-progress-fill");
+        const timeEl = card.querySelector(".audio-time");
+        if (!playBtn || !audio) return;
+
+        const updateTimeDisplay = () => {
+          if (!timeEl) return;
+          const current = formatAudioTime(audio.currentTime);
+          const total = Number.isFinite(audio.duration) && audio.duration > 0 ? formatAudioTime(audio.duration) : "0:00";
+          timeEl.textContent = `${current} / ${total}`;
+        };
+
+        const setPlayingState = (playing) => {
+          playBtn.classList.toggle("is-playing", playing);
+          playBtn.textContent = playing ? "❚❚" : "▶";
+        };
+
+        playBtn.addEventListener("click", () => {
+          if (audio.paused) {
+            audioCards.forEach((other) => {
+              const otherAudio = other.querySelector("audio.audio-player");
+              const otherBtn = other.querySelector(".play");
+              if (otherAudio && otherAudio !== audio && !otherAudio.paused) {
+                otherAudio.pause();
+                if (otherBtn) {
+                  otherBtn.classList.remove("is-playing");
+                  otherBtn.textContent = "▶";
+                }
+              }
+            });
+            audio.play().catch(() => {});
+          } else {
+            audio.pause();
+          }
+        });
+
+        audio.addEventListener("play", () => setPlayingState(true));
+        audio.addEventListener("pause", () => setPlayingState(false));
+        audio.addEventListener("ended", () => {
+          setPlayingState(false);
+          if (fill) fill.style.width = "0%";
+          audio.currentTime = 0;
+          updateTimeDisplay();
+        });
+        audio.addEventListener("loadedmetadata", updateTimeDisplay);
+        audio.addEventListener("timeupdate", () => {
+          if (fill && audio.duration > 0) {
+            const pct = (audio.currentTime / audio.duration) * 100;
+            fill.style.width = `${pct}%`;
+            if (track) track.setAttribute("aria-valuenow", String(Math.round(pct)));
+          }
+          updateTimeDisplay();
+        });
+
+        if (track) {
+          track.addEventListener("click", (e) => {
+            if (!audio.duration) return;
+            const rect = track.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audio.currentTime = ratio * audio.duration;
+          });
+        }
+
+        updateTimeDisplay();
+      });
     })();
   </script>
 </body>
